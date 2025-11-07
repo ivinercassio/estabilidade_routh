@@ -105,19 +105,16 @@ def imprimirMatriz(matriz):
 def preencherMatriz(matriz):
     print("\nCalculando...")
     for y in range(2, len(matriz), 1):
+        if matriz[y-1][1] == 0: # epsilon
+            matriz[y-1][1] = pow(10,-6)
         for x in range(1, len(matriz[y]), 1):
             if (x+1) == len(matriz[y]):
                 break
             if (matriz[y-2][x+1] == 0) and (matriz[y-1][x+1] == 0):
                 return
             else:
-                if matriz[y-1][x] == 0: # evita divisao por zero
-                    matriz[y-1][x] = pow(10,-6)
-                valor = ((matriz[y-1][x] * matriz[y-2][x+1]) - (matriz[y-2][x] * matriz[y-1][x+1])) / matriz[y-1][x]
-                if (valor == 0):
-                    matriz[y][x] = pow(10,-6) # epsilon
-                else:
-                    matriz[y][x] = valor
+                valor = ((matriz[y-1][x] * matriz[y-2][x+1]) - (matriz[y-2][x] * matriz[y-1][x+1])) / matriz[y-1][1]
+                matriz[y][x] = valor
             imprimirMatriz(matriz)
 
 def analiseColuna1(matriz, estavel):
@@ -130,7 +127,9 @@ def analiseColuna1(matriz, estavel):
         anterior = matriz[i][1]
     return [estavel, cont]
 
-def polosSobreEixo(matriz):
+def polosSobreEixo(matriz, polos):
+    if (polos > 0):
+        return False       
     for linha in matriz:
         cont = 0
         for i in range(1, len(linha), 1):
@@ -162,7 +161,7 @@ def main():
 
     #conclusoes
     [estavel, polos] = analiseColuna1(matriz, estavel)
-    limitado = polosSobreEixo(matriz)
+    limitado = polosSobreEixo(matriz, polos)
     print("\n-- CONCLUSOES ------------------------------------------------")
     if (limitado == False):
         print(f"- SISTEMA ESTÁVEL: {estavel}")
